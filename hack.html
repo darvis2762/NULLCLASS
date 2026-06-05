@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>CyberSecure Intern | 6-Month Remote Program – ₹5000 Registration (Refundable)</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a0c12 0%, #0f111a 100%);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .main-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Payment Container */
+    .payment-container {
+      width: 100%;
+      background: rgba(12, 14, 22, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 255, 255, 0.1) inset;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .portal-grid {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .info-section {
+      flex: 1.2;
+      padding: 2.5rem 2rem 2.5rem 2.5rem;
+      background: linear-gradient(135deg, rgba(2, 8, 20, 0.7), rgba(5, 12, 24, 0.5));
+      border-right: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .qr-section {
+      flex: 1;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .program-badge {
+      display: inline-block;
+      background: rgba(0, 255, 255, 0.12);
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      border-radius: 60px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #0ff;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(2px);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 2.2rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #ffffff 20%, #a0f0ff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subhead {
+      color: #b9c7d9;
+      font-size: 1rem;
+      border-left: 3px solid #0ff;
+      padding-left: 1rem;
+      margin: 1rem 0 1.8rem 0;
+      font-weight: 400;
+    }
+
+    .detail-list {
+      margin: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.75rem 1rem;
+      border-radius: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: 0.2s;
+    }
+
+    .detail-item i {
+      width: 2rem;
+      font-size: 1.4rem;
+      color: #0ff;
+      text-shadow: 0 0 3px #0ff8;
+    }
+
+    .detail-text strong {
+      display: block;
+      font-weight: 600;
+      color: #f0f3fa;
+      font-size: 0.9rem;
+    }
+
+    .detail-text span {
+      font-size: 0.8rem;
+      color: #8b9bb0;
+    }
+
+    .price-box {
+      background: linear-gradient(95deg, #010b1a 0%, #071425 100%);
+      padding: 1.2rem 1.5rem;
+      border-radius: 1.8rem;
+      margin: 1.5rem 0 1rem 0;
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #7f8fa4;
+    }
+
+    .price-amount {
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-family: 'Space Grotesk', monospace;
+      color: #0ff;
+      text-shadow: 0 0 8px #0ff4;
+      line-height: 1;
+    }
+
+    .refund-badge {
+      background: rgba(0, 255, 150, 0.15);
+      border: 1px solid #0fa;
+      border-radius: 50px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.7rem;
+      display: inline-block;
+      margin-top: 8px;
+      color: #0fa;
+    }
+
+    .instruction-text {
+      background: rgba(0, 255, 255, 0.05);
+      padding: 1rem;
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      color: #ccdeff;
+      margin: 1.5rem 0 0.8rem;
+      text-align: center;
+      border-left: 3px solid #0ff;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 255, 0.6);
+      width: 100%;
+      max-width: 320px;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    .qr-placeholder {
+      background: #f8fafc;
+      border-radius: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
+
+    #qrCodeImage {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 0.8rem;
+    }
+
+    .qr-message {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.6rem;
+      background: #eef2ff;
+      padding: 0.4rem 0.8rem;
+      border-radius: 30px;
+      display: inline-block;
+      color: #0a2540;
+    }
+
+    .payment-note {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 1.5rem;
+      padding: 1rem 1.2rem;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 0.5rem;
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      text-align: center;
+    }
+
+    .secure-footer {
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #5b6a8c;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      border-top: 1px solid rgba(0, 255, 255, 0.15);
+      padding-top: 1.2rem;
+    }
+
+    /* Terms & Conditions Section */
+    .terms-section {
+      background: rgba(12, 14, 22, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+
+    .terms-header {
+      background: linear-gradient(95deg, #010b1a, #06122c);
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    .terms-header:hover {
+      background: #071c33;
+    }
+
+    .terms-header h3 {
+      color: #0ff;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-icon {
+      color: #0ff;
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+    }
+
+    .terms-content {
+      padding: 0 2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease-out, padding 0.3s;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .terms-content.open {
+      max-height: 1800px;
+      padding: 1.8rem 2rem;
+      transition: max-height 0.6s ease-in, padding 0.3s;
+    }
+
+    .terms-text {
+      color: #cbd5e6;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .terms-text h4 {
+      color: #0ff;
+      margin: 1.2rem 0 0.5rem 0;
+      font-size: 1rem;
+    }
+
+    .terms-text p {
+      margin-bottom: 0.8rem;
+    }
+
+    .terms-text ul, .terms-text ol {
+      margin: 0.5rem 0 1rem 1.5rem;
+    }
+
+    .terms-text li {
+      margin: 0.3rem 0;
+    }
+
+    .refund-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.8rem;
+      background: #0a0e1a;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .refund-table th, .refund-table td {
+      border: 1px solid #2a3a55;
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    .refund-table th {
+      background: #0ff22a;
+      color: #000;
+      font-weight: 600;
+    }
+
+    .highlight {
+      color: #0fa;
+      font-weight: 600;
+    }
+
+    @media (max-width: 800px) {
+      .portal-grid {
+        flex-direction: column;
+      }
+      .info-section {
+        border-right: none;
+        padding: 1.8rem;
+      }
+      .qr-section {
+        padding: 1.8rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .terms-content.open {
+        padding: 1.2rem;
+      }
+      .terms-header h3 {
+        font-size: 1rem;
+      }
+    }
+
+    .acknowledge-check {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(0, 255, 255, 0.05);
+      padding: 0.8rem;
+      border-radius: 1rem;
+    }
+
+    .acknowledge-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: #0ff;
+    }
+
+    .acknowledge-check label {
+      color: #ccdeff;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+<div class="main-wrapper">
+  <!-- Payment Portal Container -->
+  <div class="payment-container">
+    <div class="portal-grid">
+      <!-- LEFT: Program Details -->
+      <div class="info-section">
+        <div class="program-badge">
+          <i class="fas fa-shield-haltered"></i> 6-MONTH REMOTE • PROJECT-BASED
+        </div>
+        <h1>🛡️ CYBER SECURITY<br>INTERN PROGRAM</h1>
+        <div class="subhead">
+          Industry-Integrated Live Training • Red/Blue Team • Real-World Security Operations
+        </div>
+
+        <div class="detail-list">
+          <div class="detail-item">
+            <i class="fas fa-calendar-alt"></i>
+            <div class="detail-text"><strong>Duration</strong><span>6 Months (100% Remote | Project-Based)</span></div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-tools"></i>
+            <div class="detail-text"><strong>Core Tools & Technologies</strong><span>Wireshark, Metasploit, Burp Suite, Nmap, SIEM (Splunk), Kali Linux, Nessus, Hydra, John the Ripper, Cisco Packet Tracer, Snort, OpenVAS.</span></div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-certificate"></i>
+            <div class="detail-text"><strong>Certifications & Badges</strong><span>Completion Certificate + Internship Letter + LinkedIn Recommendations</span></div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-rupee-sign"></i>
+            <div class="detail-text"><strong>Monthly Stipend</strong><span>₹25,000 per month (paid within 3 working days after project submission)</span></div>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-project-diagram"></i>
+            <div class="detail-text"><strong>Project Structure</strong><span>Monthly projects assigned — submit by month end to qualify for stipend</span></div>
+          </div>
+        </div>
+
+        <div class="price-box">
+          <div class="price-label">Registration Fee (Fully Refundable*)</div>
+          <div class="price-amount">₹5,000 <small>INR</small></div>
+          <div class="refund-badge">
+            <i class="fas fa-undo-alt"></i> Refunded after successful completion + certificate
+          </div>
+          <div style="font-size:0.7rem; margin-top:8px;">*Terms apply — see below</div>
+        </div>
+
+        <div class="instruction-text">
+          <i class="fas fa-qrcode"></i> Scan QR code to pay ₹5,000 (UPI / any app)
+          <div class="success-note" style="margin-top: 8px; display: flex; justify-content: center; gap: 8px;">
+            <span><i class="fas fa-check-circle"></i> Refund on completion</span>
+            <span><i class="fas fa-rupee-sign"></i> ₹25k/month stipend</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: QR Code Section (No Payee Info) -->
+      <div class="qr-section">
+        <div class="qr-card">
+          <div class="qr-placeholder">
+            <img id="qrCodeImage" src="" alt="UPI Payment QR - ₹5000">
+          </div>
+          <div class="qr-message" id="qrMessageStatus">
+            <i class="fas fa-mobile-alt"></i> Official Payment QR
+          </div>
+        </div>
+        <div class="payment-note">
+          <i class="fas fa-shield-alt" style="color:#0ff;"></i>
+          <p>Secure payment • Scan to pay ₹5,000</p>
+          <div style="font-size:0.7rem; margin-top:5px;"><i class="fas fa-qrcode"></i> Any UPI app supported</div>
+        </div>
+        <div class="secure-footer">
+          <span><i class="fas fa-lock"></i> SSL Secure</span>
+          <span><i class="fas fa-clock"></i> QR valid 48h</span>
+          <span><i class="fas fa-headset"></i> Support</span>
+        </div>
+        <div style="background: rgba(0,255,255,0.07); border-radius: 2rem; padding: 0.5rem 1rem; margin-top: 0.8rem; font-size: 0.7rem; text-align: center; color:#b9d2ff;">
+          <i class="fas fa-envelope"></i> After payment, send screenshot + UTR to <strong>intern@cybersecure.com</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS & CONDITIONS SECTION (Embedded) -->
+  <div class="terms-section">
+    <div class="terms-header" id="termsHeader">
+      <h3><i class="fas fa-file-contract"></i> Terms & Conditions – Registration Fee Refundable on Completion</h3>
+      <i class="fas fa-chevron-down toggle-icon" id="toggleIcon"></i>
+    </div>
+    <div class="terms-content" id="termsContent">
+      <div class="terms-text">
+        <p><strong>Program Name:</strong> 6-Month Remote Cybersecurity Internship (Project-Based)<br>
+        <strong>Registration Fee:</strong> ₹5,000 (Refundable upon successful completion)<br>
+        <strong>Monthly Stipend:</strong> ₹25,000 per month (upon successful project submission within 3 working days)</p>
+
+        <h4>1. Internship Overview</h4>
+        <p>This is a <strong>100% remote</strong> internship program lasting <strong>6 months</strong>. The program is <strong>project-based</strong>. Each month, interns will be assigned specific cybersecurity projects (vulnerability assessment, security audits, threat analysis, etc.). Interns must complete and submit the assigned project by the <strong>end of each month</strong> to qualify for that month's stipend.</p>
+
+        <h4>2. Stipend Payment Terms</h4>
+        <p><strong>Amount:</strong> ₹25,000 per month.<br>
+        <strong>Eligibility:</strong> Stipend paid only for months with complete and satisfactory project submission.<br>
+        <strong>Payment Timeline:</strong> Within <strong>3 working days</strong> after project approval.<br>
+        <strong>Mode:</strong> Bank transfer (NEFT/IMPS).<br>
+        No stipend for incomplete, late, or failed submissions. Mentor's decision on project approval is final.</p>
+
+        <h4>3. Registration Fee – Payment & Refund Policy</h4>
+        <p><strong>Fee:</strong> ₹5,000 non-refundable at the time of payment but <strong class="highlight">fully refundable upon successful completion of the entire 6-month program</strong>.</p>
+        <ul>
+          <li><strong>Refund Eligibility:</strong> Intern must complete all 6 months, submit all 6 monthly projects successfully, and receive the <strong>Completion Certificate</strong>.</li>
+          <li><strong>Refund Process:</strong> Within <strong>15 working days</strong> after certificate issuance, the full ₹5,000 will be refunded to the original payment method (bank/UPI).</li>
+          <li><strong>No Refund</strong> if intern withdraws early, fails any monthly project, is terminated for plagiarism/misconduct, or does not receive the completion certificate.</li>
+        </ul>
+
+        <h4>4. Project Submission & Quality Standards</h4>
+        <p>Projects due last day of each month (11:59 PM IST). Original work only — plagiarism leads to immediate termination, loss of stipend, and <strong>forfeiture of refund</strong>. Late submissions = no stipend for that month. One resubmission allowed within 3 days for minor corrections.</p>
+
+        <h4>5. Code of Conduct & Confidentiality</h4>
+        <p>Professional conduct required. Harassment, unethical behavior, or sharing confidential information = termination (no refund, no stipend, no certificate). All project deliverables become property of the program organizer.</p>
+
+        <h4>6. Attendance & Engagement</h4>
+        <p>Weekly check-in calls mandatory. Missing three consecutive calls without notice may result in stipend hold or termination (refund forfeited).</p>
+
+        <h4>7. Termination & Withdrawal</h4>
+        <p>Intern may withdraw anytime by written notice — forfeits unpaid stipends, certificate, and <strong>registration fee refund</strong>. Organizer may terminate for project plagiarism, violation of confidentiality, misconduct, or failure to submit projects for two consecutive months.</p>
+
+        <h4>8. Certificate of Completion</h4>
+        <p>Issued within <strong>7 working days</strong> after final project approval. Required for refund eligibility. No certificate for partial completion.</p>
+
+        <h4>9. Refund Summary Table</h4>
+        <table class="refund-table">
+          <thead>
+            <tr><th>Condition</th><th>Refund of ₹5,000?</th><th>Stipend Paid?</th><th>Certificate?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Complete all 6 months + all projects</td><td class="highlight">✅ Yes</td><td>✅ Full</td><td>✅ Yes</td></tr>
+            <tr><td>Partial completion (less than 6 months)</td><td>❌ No</td><td>❌ Only for completed months</td><td>❌ No</td></tr>
+            <tr><td>Withdrawal by intern</td><td>❌ No</td><td>❌ Forfeited</td><td>❌ No</td></tr>
+            <tr><td>Termination due to violation</td><td>❌ No</td><td>❌ Forfeited</td><td>❌ No</td></tr>
+            <tr><td>Failed to submit any monthly project</td><td>❌ No</td><td>❌ For that month</td><td>❌ No</td></tr>
+          </tbody>
+        </table>
+
+        <h4>10. Limitation of Liability</h4>
+        <p>Organizer not liable for technical issues, internet outages, or device failures. No guaranteed placement after internship.</p>
+
+        <h4>11. Governing Law & Dispute Resolution</h4>
+        <p>Governing law: India. Jurisdiction: New Delhi courts.</p>
+
+        <div class="acknowledge-check">
+          <input type="checkbox" id="termsCheckbox">
+          <label for="termsCheckbox">I have read, understood, and agreed to all the above Terms & Conditions, including the refundable registration fee policy upon successful completion of the 6-month internship.</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 1rem; font-size: 0.7rem; color: #5a6e8c;">
+    <i class="fas fa-shield-alt"></i> Official Registration Portal — 6-Month Cyber Security Internship | Refundable ₹5000 fee on completion
+  </div>
+</div>
+
+<script>
+  // ========================
+  // UPI QR Code Generation (Internal)
+  // ========================
+  const upiId = "nikhilpanwar0095@okaxis";
+  const payeeName = "Cyber Intern Program";
+  const amount = "5000";
+  const currency = "INR";
+  const description = "6-Month Cyber Intern Registration Refundable";
+  
+  const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=${currency}&tn=${encodeURIComponent(description)}&mode=00`;
+  const qrCodeUrl = `https://quickchart.io/qr?text=${encodeURIComponent(upiUri)}&size=320&margin=2&dark=0a2a3a&light=ffffff`;
+  
+  const qrImageEl = document.getElementById("qrCodeImage");
+  const messageSpan = document.getElementById("qrMessageStatus");
+  
+  qrImageEl.src = qrCodeUrl;
+  qrImageEl.onload = () => {
+    messageSpan.innerHTML = `<i class="fas fa-check-circle"></i> Scan QR to pay ₹5,000 (Refundable on completion)`;
+    messageSpan.style.background = "#d9f0ff";
+  };
+  qrImageEl.onerror = () => {
+    messageSpan.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Refresh or use UPI`;
+    try {
+      qrImageEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(upiUri)}`;
+    } catch(e) {}
+  };
+
+  // ========================
+  // Terms & Conditions Toggle + Checkbox Requirement
+  // ========================
+  const termsHeader = document.getElementById('termsHeader');
+  const termsContent = document.getElementById('termsContent');
+  const toggleIcon = document.getElementById('toggleIcon');
+  
+  let isOpen = false;
+  termsHeader.addEventListener('click', () => {
+    isOpen = !isOpen;
+    if (isOpen) {
+      termsContent.classList.add('open');
+      toggleIcon.classList.remove('fa-chevron-down');
+      toggleIcon.classList.add('fa-chevron-up');
+    } else {
+      termsContent.classList.remove('open');
+      toggleIcon.classList.remove('fa-chevron-up');
+      toggleIcon.classList.add('fa-chevron-down');
+    }
+  });
+  
+  // Optional: open by default for visibility? Keep closed to save space, but make it interactive.
+  // Also add console log
+  console.log("Terms & Conditions embedded: Registration fee refundable after 6-month completion + certificate.");
+  
+  // Styling for success-note if missing
+  const style = document.createElement('style');
+  style.textContent = `.success-note { display: flex; justify-content: center; gap: 1rem; }`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
